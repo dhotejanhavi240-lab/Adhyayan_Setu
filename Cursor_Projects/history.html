@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADHYAYAN SETU - History</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #1e1b4b;
+      --bg-3: #581c87;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --button-1: #0284c7;
+      --button-2: #4f46e5;
+      --danger-1: #e11d48;
+      --danger-2: #be123c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: linear-gradient(-45deg, var(--bg-1), var(--bg-2), var(--bg-3), var(--bg-1));
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      padding: 20px 14px;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .page {
+      width: min(980px, 100%);
+      margin: 0 auto;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.45);
+      padding: 20px;
+      animation: fadeInUp 0.45s ease;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      background: radial-gradient(circle at 25% 25%, #ffffff 0%, #93c5fd 18%, #7c3aed 60%, #ec4899 100%);
+      box-shadow: 0 8px 24px rgba(147, 51, 234, 0.45);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1fr 200px 150px 120px;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 12px;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .input::placeholder {
+      color: rgba(248, 250, 252, 0.72);
+    }
+
+    .input:focus {
+      border-color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: #fff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      font-family: inherit;
+      min-height: 46px;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--button-1), var(--button-2));
+      box-shadow: 0 10px 28px rgba(76, 89, 255, 0.42);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 14px 32px rgba(147, 51, 234, 0.5);
+      filter: brightness(1.04);
+    }
+
+    .btn-reset {
+      background: linear-gradient(135deg, var(--danger-1), var(--danger-2));
+      box-shadow: 0 10px 28px rgba(244, 63, 94, 0.3);
+    }
+
+    .actions-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-back {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 140px;
+    }
+
+    .state {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      min-height: 22px;
+    }
+
+    .list {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+
+    .note-card {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.3);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInCard 0.4s ease forwards;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .note-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .note-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      word-break: break-word;
+    }
+
+    .note-date {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .note-preview {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: rgba(248, 250, 252, 0.95);
+      min-height: 64px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .note-actions {
+      margin-top: auto;
+      padding-top: 16px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .note-actions .btn {
+      flex: 1 1 120px;
+      min-height: 40px;
+      font-size: 0.86rem;
+      padding: 10px;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .full-notes {
+      margin-top: 10px;
+      background: rgba(2, 6, 23, 0.45);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInCard {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 840px) {
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="panel">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">📘</div>
+          <h1>ADHYAYAN SETU</h1>
+        </div>
+        <p class="subtitle">Search Your Generated Notes</p>
+      </header>
+
+      <section id="searchSection" class="search-grid" aria-label="Search notes">
+        <input id="subjectSearch" class="input" type="text" placeholder="Enter subject name...">
+        <input id="dateSearch" class="input" type="date">
+        <button id="searchBtn" class="btn btn-primary" type="button">Search Notes</button>
+        <button id="resetBtn" class="btn btn-reset" type="button">Reset</button>
+      </section>
+
+      <div id="actionsRow" class="actions-row">
+        <a href="./main.html" class="btn btn-secondary btn-back">Back to Upload</a>
+      </div>
+
+      <div id="state" class="state">Loading notes...</div>
+      <section id="notesContainer" class="list" aria-live="polite"></section>
+
+      <!-- Inline Full Note View -->
+      <div id="fullNoteView" style="display: none; animation: fadeInUp 0.4s ease;">
+        <button id="backBtn" class="btn btn-secondary" style="margin-bottom: 24px; padding: 10px 18px; border-radius: 20px;">← Back to Notes</button>
+        <h2 id="fullNoteTitle" style="margin-top: 0; font-size: 1.8rem;"></h2>
+        <div id="fullNoteDate" class="note-date" style="margin-bottom: 24px; font-size: 1rem;"></div>
+        <div id="fullNoteContent" style="white-space: pre-wrap; line-height: 1.8; font-size: 1.05rem; background: rgba(0,0,0,0.25); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15);"></div>
+      </div>
+    </section>
+
+    <!-- Exit Button -->
+    <button id="exitBtn" class="btn btn-reset" style="position: fixed; bottom: 30px; right: 30px; z-index: 100; box-shadow: 0 10px 30px rgba(225, 29, 72, 0.5); border-radius: 50px; padding: 14px 28px; display: flex; align-items: center; gap: 8px; font-weight: bold; font-size: 1.1rem; transition: transform 0.3s ease;">
+      <span aria-hidden="true">🚪</span> Exit
+    </button>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDmNUigQeyzE8GGPyJdY-BLf6hEczVvSnk",
+      authDomain: "adhyayan-setu.firebaseapp.com",
+      projectId: "adhyayan-setu",
+      storageBucket: "adhyayan-setu.firebasestorage.app",
+      messagingSenderId: "32061918272",
+      appId: "1:32061918272:web:9e5f5a7f0c7d8600b063a5",
+      measurementId: "G-PN5XWRZ7B6"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const db = firebase.firestore();
+
+    const stateEl = document.getElementById('state');
+    const notesContainerEl = document.getElementById('notesContainer');
+    const subjectSearchEl = document.getElementById('subjectSearch');
+    const dateSearchEl = document.getElementById('dateSearch');
+    const searchBtnEl = document.getElementById('searchBtn');
+    const resetBtnEl = document.getElementById('resetBtn');
+
+    let allNotes = [];
+
+    function showState(message) {
+      stateEl.textContent = message;
+    }
+
+    function normalizeDateForCompare(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+
+    function parseCreatedAt(createdAtValue) {
+      if (!createdAtValue) {
+        return null;
+      }
+
+      if (typeof createdAtValue.toDate === 'function') {
+        return createdAtValue.toDate();
+      }
+
+      if (createdAtValue.seconds) {
+        return new Date(createdAtValue.seconds * 1000);
+      }
+
+      const parsed = new Date(createdAtValue);
+      if (Number.isNaN(parsed.getTime())) {
+        return null;
+      }
+      return parsed;
+    }
+
+    function formatDate(createdAtValue) {
+      const dt = parseCreatedAt(createdAtValue);
+      if (!dt) {
+        return 'Date unavailable';
+      }
+      return dt.toLocaleString();
+    }
+
+    function getPreview(text) {
+      if (!text) {
+        return 'No notes content available.';
+      }
+      return text.length > 150 ? text.slice(0, 150) + '...' : text;
+    }
+
+    function getNoteBody(note) {
+      const raw = note.rawResponse || {};
+      return (
+        note.notes ||
+        note.generatedNotes ||
+        note.summary ||
+        note.output ||
+        raw.notes ||
+        raw.generatedNotes ||
+        raw.summary ||
+        raw.output ||
+        raw.text ||
+        raw.content ||
+        ''
+      );
+    }
+
+    function getQuizLink(note) {
+      const raw = note.rawResponse || {};
+      return (
+        note.quizLink ||
+        note.quiz_url ||
+        note.quizUrl ||
+        raw.quizLink ||
+        raw.quiz_link ||
+        raw.quizUrl ||
+        raw.quiz_url ||
+        ''
+      );
+    }
+
+    function viewFullNotes(note) {
+      document.getElementById('searchSection').style.display = 'none';
+      if (document.getElementById('actionsRow')) document.getElementById('actionsRow').style.display = 'none';
+      document.getElementById('notesContainer').style.display = 'none';
+      document.getElementById('state').style.display = 'none';
+      
+      document.getElementById('fullNoteView').style.display = 'block';
+      document.getElementById('fullNoteTitle').textContent = '📌 ' + (note.subject || 'Untitled Note');
+      document.getElementById('fullNoteDate').textContent = '📅 ' + formatDate(note.createdAt);
+      document.getElementById('fullNoteContent').textContent = getNoteBody(note);
+    }
+
+    function renderNotes(notesArray) {
+      notesContainerEl.innerHTML = '';
+
+      if (!notesArray.length) {
+        showState('No notes found');
+        return;
+      }
+
+      showState('Showing ' + notesArray.length + ' note(s)');
+
+      notesArray.forEach(function (note, index) {
+        const card = document.createElement('article');
+        card.className = 'note-card';
+        card.style.animationDelay = index * 40 + 'ms';
+
+        const title = document.createElement('h3');
+        title.className = 'note-title';
+        title.textContent = '📌 ' + (note.subject || 'Untitled Note');
+
+        const date = document.createElement('p');
+        date.className = 'note-date';
+        date.textContent = '📅 ' + formatDate(note.createdAt);
+
+        const preview = document.createElement('p');
+        preview.className = 'note-preview';
+        preview.textContent = '📝 ' + getPreview(getNoteBody(note));
+
+        const actions = document.createElement('div');
+        actions.className = 'note-actions';
+
+        const viewBtn = document.createElement('button');
+        viewBtn.type = 'button';
+        viewBtn.className = 'btn btn-secondary';
+        viewBtn.textContent = 'View Full Notes';
+
+        viewBtn.addEventListener('click', function () {
+          viewFullNotes(note);
+        });
+
+        const quizBtn = document.createElement('button');
+        quizBtn.type = 'button';
+        quizBtn.className = 'btn btn-primary';
+        quizBtn.textContent = 'Take Quiz';
+        quizBtn.addEventListener('click', function () {
+          const quizLink = getQuizLink(note);
+          if (quizLink) {
+            window.open(quizLink, '_blank', 'noopener,noreferrer');
+          } else {
+            alert('Quiz link is not available for this note.');
+          }
+        });
+
+        actions.appendChild(viewBtn);
+        actions.appendChild(quizBtn);
+        card.appendChild(title);
+        card.appendChild(date);
+        card.appendChild(preview);
+        card.appendChild(actions);
+        notesContainerEl.appendChild(card);
+      });
+    }
+
+    function searchNotes() {
+      const subjectValue = subjectSearchEl.value.trim().toLowerCase();
+      const dateValue = dateSearchEl.value;
+
+      const filtered = allNotes.filter(function (note) {
+        const matchesSubject = (note.subject || '').toLowerCase().includes(subjectValue);
+
+        let matchesDate = true;
+        if (dateValue) {
+          const parsedDate = parseCreatedAt(note.createdAt);
+          matchesDate = !!parsedDate && normalizeDateForCompare(parsedDate) === dateValue;
+        }
+
+        return matchesSubject && matchesDate;
+      });
+
+      renderNotes(filtered);
+    }
+
+    async function fetchNotes() {
+      showState('Loading notes...');
+
+      try {
+        let snapshot;
+        try {
+          snapshot = await db.collection('notes').orderBy('createdAt', 'desc').get();
+        } catch (orderedQueryError) {
+          console.warn('Falling back to unordered query:', orderedQueryError);
+          snapshot = await db.collection('notes').get();
+        }
+        const notesArray = [];
+
+        snapshot.forEach(function (docSnap) {
+          notesArray.push({ id: docSnap.id, ...docSnap.data() });
+        });
+
+        notesArray.sort(function (a, b) {
+          const dateA = parseCreatedAt(a.createdAt) || parseCreatedAt(a.createdAtClient) || new Date(0);
+          const dateB = parseCreatedAt(b.createdAt) || parseCreatedAt(b.createdAtClient) || new Date(0);
+          return dateB - dateA;
+        });
+
+        allNotes = notesArray;
+        renderNotes(allNotes);
+      } catch (error) {
+        console.error('Firebase Error:', error);
+        showState('Failed to load notes. Check Firebase config and console logs.');
+      }
+    }
+
+    searchBtnEl.addEventListener('click', searchNotes);
+    resetBtnEl.addEventListener('click', function () {
+      subjectSearchEl.value = '';
+      dateSearchEl.value = '';
+      renderNotes(allNotes);
+    });
+    subjectSearchEl.addEventListener('input', searchNotes);
+    dateSearchEl.addEventListener('change', searchNotes);
+
+    fetchNotes();
+
+    document.getElementById('backBtn').addEventListener('click', function() {
+      document.getElementById('fullNoteView').style.display = 'none';
+      document.getElementById('searchSection').style.display = 'grid';
+      if (document.getElementById('actionsRow')) document.getElementById('actionsRow').style.display = 'flex';
+      document.getElementById('notesContainer').style.display = 'grid';
+      document.getElementById('state').style.display = 'block';
+    });
+
+    document.getElementById('exitBtn').addEventListener('click', function() {
+      window.location.href = './index.html';
+    });
+  </script>
+</body>
+</html>

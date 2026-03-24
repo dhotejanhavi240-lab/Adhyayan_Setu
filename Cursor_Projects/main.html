@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ADHYAYAN SETU</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #6d28d9;
+      --bg-3: #ec4899;
+      --card: rgba(255, 255, 255, 0.1);
+      --card-border: rgba(255, 255, 255, 0.24);
+      --text: #f8fafc;
+      --muted: rgba(248, 250, 252, 0.78);
+      --button-1: #3b82f6;
+      --button-2: #9333ea;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--text);
+      padding: 18px;
+    }
+
+    .card {
+      width: min(100%, 440px);
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.45);
+      padding: 26px 22px 22px;
+      animation: fadeInUp 0.45s ease;
+    }
+
+    .brand {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 25% 25%, #ffffff 0%, #93c5fd 18%, #7c3aed 60%, #ec4899 100%);
+      box-shadow: 0 8px 24px rgba(147, 51, 234, 0.45);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .subtitle {
+      margin: 7px 0 20px;
+      text-align: center;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: rgba(248, 250, 252, 0.92);
+      font-weight: 500;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .file-drop {
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .file-drop:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+
+    .file-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .file-text {
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: 0.9rem;
+      color: rgba(248, 250, 252, 0.95);
+    }
+
+    .btn-generate {
+      margin-top: 6px;
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--button-1), var(--button-2));
+      box-shadow: 0 10px 28px rgba(76, 89, 255, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-generate:hover:not(:disabled) {
+      transform: scale(1.02);
+      filter: brightness(1.04);
+      box-shadow: 0 14px 32px rgba(147, 51, 234, 0.5);
+    }
+
+    .btn-generate:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .btn-generate:disabled {
+      cursor: not-allowed;
+      opacity: 0.8;
+    }
+
+    .btn-link {
+      margin-top: 10px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-link:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.52);
+    }
+
+    .btn-generate::after {
+      content: '';
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(0);
+      opacity: 0;
+      pointer-events: none;
+      top: var(--y, 50%);
+      left: var(--x, 50%);
+      transition: transform 0.38s ease, opacity 0.42s ease;
+    }
+
+    .btn-generate.ripple::after {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .loader {
+      margin-top: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: rgba(248, 250, 252, 0.92);
+      font-size: 0.92rem;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+
+    .status {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 0.92rem;
+      color: rgba(248, 250, 252, 0.96);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .status.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        border-radius: 18px;
+        padding: 22px 16px 18px;
+      }
+
+      h1 {
+        font-size: 1.25rem;
+      }
+
+      .subtitle {
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">📘</div>
+      <h1>ADHYAYAN SETU</h1>
+    </div>
+    <p class="subtitle">Transform lectures into smart notes</p>
+
+    <div class="field-group">
+      <label class="field-label" for="audioFile">Audio Upload</label>
+      <label for="audioFile" class="file-drop" id="fileLabel">
+        <span class="file-icon">🎧</span>
+        <span class="file-text" id="audioFileName">Drag & drop or click to upload audio</span>
+      </label>
+      <input type="file" id="audioFile" accept="audio/*" onchange="updateFileName()">
+    </div>
+
+    <div class="field-group">
+      <label class="field-label" for="imageFile">Upload Reference Image (Optional)</label>
+      <label for="imageFile" class="file-drop" id="imageLabel">
+        <span class="file-icon">🖼️</span>
+        <span class="file-text" id="imageFileName">Choose .jpg or .png image</span>
+      </label>
+      <input type="file" id="imageFile" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="updateImageFileName()">
+    </div>
+
+    <button class="btn-generate" id="generateBtn" onclick="uploadAudio()">Generate Notes</button>
+    <a href="./history.html" class="btn-link">View History</a>
+
+    <div class="loader" id="loader">
+      <span class="spinner"></span>
+      <span>Generating notes...</span>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyDmNUigQeyzE8GGPyJdY-BLf6hEczVvSnk",
+      authDomain: "adhyayan-setu.firebaseapp.com",
+      projectId: "adhyayan-setu",
+      storageBucket: "adhyayan-setu.firebasestorage.app",
+      messagingSenderId: "32061918272",
+      appId: "1:32061918272:web:9e5f5a7f0c7d8600b063a5",
+      measurementId: "G-PN5XWRZ7B6"
+    };
+
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+    const db = firebase.firestore();
+    const { serverTimestamp } = firebase.firestore.FieldValue;
+
+    function setStatus(message) {
+      const status = document.getElementById('status');
+      status.innerText = message;
+      status.classList.remove('visible');
+      requestAnimationFrame(function () {
+        status.classList.add('visible');
+      });
+    }
+
+    function updateFileName() {
+      const fileInput = document.getElementById('audioFile');
+      const fileName = document.getElementById('audioFileName');
+      const label = document.getElementById('fileLabel');
+
+      if (fileInput.files.length > 0) {
+        fileName.innerText = fileInput.files[0].name;
+      } else {
+        fileName.innerText = 'Drag & drop or click to upload audio';
+      }
+
+      label.classList.remove('visible');
+      requestAnimationFrame(function () {
+        label.classList.add('visible');
+      });
+    }
+
+    function updateImageFileName() {
+      const imageInput = document.getElementById('imageFile');
+      const imageName = document.getElementById('imageFileName');
+
+      if (imageInput.files.length > 0) {
+        imageName.innerText = imageInput.files[0].name;
+      } else {
+        imageName.innerText = 'Choose .jpg or .png image';
+      }
+    }
+
+    function toggleLoading(isLoading) {
+      const generateBtn = document.getElementById('generateBtn');
+      const loader = document.getElementById('loader');
+
+      generateBtn.disabled = isLoading;
+      loader.style.display = isLoading ? 'flex' : 'none';
+    }
+
+    async function readWebhookResponse(response) {
+      const contentType = response.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        try {
+          return await response.json();
+        } catch (error) {
+          console.error('JSON parse error:', error);
+          return {};
+        }
+      }
+
+      const rawText = await response.text();
+      try {
+        return JSON.parse(rawText);
+      } catch (_error) {
+        return { rawText: rawText || '' };
+      }
+    }
+
+    function tryParseJsonString(value) {
+      if (typeof value !== 'string') return null;
+      const text = value.trim();
+      if (!text || (text[0] !== '{' && text[0] !== '[')) return null;
+      try {
+        return JSON.parse(text);
+      } catch (_error) {
+        return null;
+      }
+    }
+
+    function pickFromObject(obj, keys) {
+      if (!obj || typeof obj !== 'object') return '';
+      for (let i = 0; i < keys.length; i += 1) {
+        const value = obj[keys[i]];
+        if (typeof value === 'string' && value.trim()) return value.trim();
+      }
+      return '';
+    }
+
+    function normalizeWebhookData(data) {
+      const noteKeys = ['notes', 'note', 'generatedNotes', 'summary', 'output', 'text', 'content'];
+      const quizKeys = ['quizLink', 'quiz_link', 'quizUrl', 'quiz_url', 'quiz', 'quizlink'];
+      let payload = data;
+
+      if (typeof payload === 'string') {
+        const parsed = tryParseJsonString(payload);
+        payload = parsed || { rawText: payload };
+      }
+
+      if (Array.isArray(payload)) {
+        payload = payload[0] || {};
+      }
+
+      if (payload && typeof payload === 'object' && payload.json && typeof payload.json === 'object') {
+        payload = payload.json;
+      }
+
+      if (payload && typeof payload === 'object' && payload.data && typeof payload.data === 'object') {
+        payload = payload.data;
+      }
+
+      if (payload && typeof payload === 'object' && typeof payload.body === 'string') {
+        const parsedBody = tryParseJsonString(payload.body);
+        if (parsedBody) payload = parsedBody;
+      }
+
+      const notes = pickFromObject(payload, noteKeys) || pickFromObject(data, noteKeys) || payload.rawText || 'No notes generated';
+      const quizLink = pickFromObject(payload, quizKeys) || pickFromObject(data, quizKeys) || '';
+      const rawResponse = payload && typeof payload === 'object' ? payload : { value: payload };
+
+      return { notes, quizLink, rawResponse };
+    }
+
+    function hasUsablePayload(normalized) {
+      const notesText = (normalized.notes || '').trim();
+      const quiz = (normalized.quizLink || '').trim();
+      return notesText !== '' && notesText !== 'No notes generated' || quiz !== '';
+    }
+
+    const generateBtn = document.getElementById('generateBtn');
+    generateBtn.addEventListener('click', function (event) {
+      const rect = generateBtn.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width) * 100;
+      const y = ((event.clientY - rect.top) / rect.height) * 100;
+      generateBtn.style.setProperty('--x', x + '%');
+      generateBtn.style.setProperty('--y', y + '%');
+      generateBtn.classList.remove('ripple');
+      requestAnimationFrame(function () {
+        generateBtn.classList.add('ripple');
+      });
+      setTimeout(function () {
+        generateBtn.classList.remove('ripple');
+      }, 420);
+    });
+
+    async function uploadAudio() {
+      const fileInput = document.getElementById('audioFile');
+      const imageInput = document.getElementById('imageFile');
+
+      if (!fileInput.files.length) {
+        setStatus('Please select an audio file');
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const formData = new FormData();
+      formData.append('file', file);
+
+      if (imageInput.files.length > 0) {
+        const imageFile = imageInput.files[0];
+        formData.append('image', imageFile);
+      }
+
+      setStatus('Uploading...');
+      toggleLoading(true);
+
+      try {
+        const response = await fetch('https://techrutik.app.n8n.cloud/webhook/4cd193f9-8330-4133-96bb-8f7edc196ce6', {
+          method: 'POST',
+          body: formData
+        });
+
+        if (response.ok) {
+          const responseData = await readWebhookResponse(response);
+          const normalized = normalizeWebhookData(responseData);
+
+          if (!hasUsablePayload(normalized)) {
+            setStatus('Webhook returned placeholder data. Update n8n Respond to Webhook JSON.');
+            return;
+          }
+
+          const subjectName = file.name.split('.')[0];
+          await db.collection('notes').add({
+            subject: subjectName,
+            notes: normalized.notes,
+            quizLink: normalized.quizLink,
+            createdAt: serverTimestamp(),
+            createdAtClient: new Date().toISOString(),
+            audioFileName: file.name,
+            rawResponse: normalized.rawResponse
+          });
+
+          setStatus('Upload successful and saved to Firebase');
+        } else {
+          setStatus('Upload failed');
+        }
+      } catch (error) {
+        console.error('Upload/Save error:', error);
+        setStatus('Error uploading file');
+      } finally {
+        toggleLoading(false);
+      }
+    }
+  </script>
+</body>
+
+</html>
